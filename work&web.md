@@ -15,12 +15,16 @@
 ### 座席状态
 
 	-> notify user_id ready       //可以接听电话
-
 	-> notify user_id not-ready   //暂停接听电话
 
 ### 通话
 
-	<- call user_id case_id phone_number line_connect //用户.案号.电话号码
+	<- call user_id case_id phone_number line_conn... //用户.案号.电话号码
+	<- call user_id on_hook... // 坐席挂断电话
+
+### 承诺还款
+
+	-> notify case_id done // case_id已承诺还款，接下来无须再拨号
 
 ### 例子
 
@@ -29,4 +33,4 @@
 	-> notify 1 ready       //用户(1)可接接电话
 	-> notify 1 not-ready   //用户(1)停止接电话
 
-	<- call 2 567 81234567 line_connect  //用户(2)当前所接电话为(81234567)案号(567)
+	<- call 2 567 81234567 line_conn...  //用户(2)当前所接电话为(81234567)案号(567)
